@@ -154,9 +154,10 @@
     box-shadow:14px 0 44px -14px rgba(44,34,32,.5);
     transform:translate3d(-102%,0,0);
     transition:transform .34s cubic-bezier(.22,.61,.36,1),visibility 0s linear .34s;
+    will-change:transform;
     overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     visibility:hidden}
-  .drw-cb:checked ~ .drw{transform:none;visibility:visible;
+  .drw-cb:checked ~ .drw{transform:translate3d(0,0,0);visibility:visible;
     transition:transform .34s cubic-bezier(.22,.61,.36,1),visibility 0s}
   @supports (height:100dvh){.drw{height:100dvh}}
   body.js:has(.drw-cb:checked){overflow:hidden}
