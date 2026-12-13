@@ -590,7 +590,14 @@
       var el=document.getElementById(go);
       if(!el)return;
       requestAnimationFrame(function(){requestAnimationFrame(function(){
-        try{el.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){el.scrollIntoView();}
+        /* 고정 헤더(약 101px)에 가리지 않도록 112px 위에서 맞춥니다. */
+        function target(){var y=window.scrollY+el.getBoundingClientRect().top-112;return y<0?0:y;}
+        try{window.scrollTo({top:target(),behavior:'smooth'});}catch(e){window.scrollTo(0,target());}
+        /* 스크롤 중 레이아웃/앵커링으로 몇 px 틀어지면 한 번만 보정 */
+        setTimeout(function(){
+          var d=el.getBoundingClientRect().top-112;
+          if(Math.abs(d)>2){try{window.scrollBy({top:d,behavior:'auto'});}catch(e){window.scrollBy(0,d);}}
+        },900);
       });});
     });
     /* 키보드: 포커스된 ≡ 에서 Enter/Space */
